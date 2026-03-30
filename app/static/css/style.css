@@ -1,0 +1,26 @@
+:root {
+  --primary: #0d6efd;
+  --bg: #f8f9fa;
+}
+body {
+  background: var(--bg);
+  color: #212529;
+}
+.avatar-name {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #0d6efd, #6610f2);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.card {
+  border: 1px solid rgba(13, 110, 253, 0.2);
+}
+.header-dash {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

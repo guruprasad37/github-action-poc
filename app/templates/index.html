@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="d-flex align-items-center gap-3">
+      <div class="avatar-name">GB</div>
+      <div>
+        <h1>{{ profile.name }}</h1>
+        <p class="lead mb-1">{{ profile.role }} | {{ profile.summary }}</p>
+        <p class="small"><strong>Email:</strong> {{ profile.email }} | <strong>Phone:</strong> {{ profile.phone }} | <strong>Location:</strong> {{ profile.location }}</p>
+        <p class="small">LinkedIn: <a href="{{ profile.linkedin }}" target="_blank">guruprasad98</a> | GitHub: <a href="{{ profile.github }}" target="_blank">guruprasad37</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="about" class="mb-4">
+  <h2>Work Experience</h2>
+  {% for exp in experience %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h4>{{ exp.company }} - {{ exp.title }}</h4>
+      <small class="text-muted">{{ exp.period }}</small>
+      <ul class="mt-2">
+        {% for line in exp.details %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div id="projects" class="mb-4">
+  <h2>Projects</h2>
+  <div class="row">
+    {% for prj in projects %}
+    <div class="col-md-6 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5>{{ prj.name }}</h5>
+          <p>{{ prj.description }}</p>
+          <a href="{{ prj.link }}" class="btn btn-outline-primary btn-sm">Details</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div id="metrics" class="mb-4">
+  <h2>Operational Metrics</h2>
+  <div class="card p-3 mb-3">
+    <canvas id="deployChart" height="120"></canvas>
+  </div>
+  <div class="row g-2">
+    <div class="col-md-6">
+      <div class="card p-3 bg-light">
+        <strong>Total Deployments (8 months):</strong> <span id="total-deployments"></span>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 bg-light">
+        <strong>Open Security Findings:</strong> <span id="open-findings"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="skills" class="mb-4">
+  <h2>Skills</h2>
+  <input id="skillFilter" class="form-control mb-2" placeholder="Filter skills..." />
+  <div id="skillBadges" class="d-flex flex-wrap gap-2">
+    {% for skill in skills %}
+    <span class="badge bg-info text-dark skill-badge">{{ skill }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+<div id="contact" class="mb-4">
+  <h2>Contact</h2>
+  <p>Email: {{ profile.email }} | Phone: {{ profile.phone }}</p>
+</div>
+{% endblock %}
